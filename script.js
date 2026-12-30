@@ -5,39 +5,77 @@ const lightboxContent = document.querySelector("#lightbox-content");
 const lightboxCaption = document.querySelector("#lightbox-caption");
 const lightboxClose = document.querySelector("#lightbox-close");
 const artifactImages = window.artifactImages || [];
+const artifactNewImages = window.artifactNewImages || [];
+const artifactVideos = window.artifactVideos || [];
+const artifactMedia = [
+  ...artifactImages.map((src) => ({ src, type: "image" })),
+  ...artifactNewImages.map((src) => ({ src, type: "image" })),
+  ...artifactVideos.map((src) => ({ src, type: "video" }))
+];
 
 function renderPhotos() {
   memoryGrid.replaceChildren();
 
-  artifactImages.forEach((src, index) => {
+  artifactMedia.forEach((media, index) => {
     const card = document.createElement("article");
     card.className = "memory-card";
 
     const preview = document.createElement("button");
     preview.type = "button";
     preview.className = "memory-preview";
-    preview.setAttribute("aria-label", `Open photograph ${index + 1}`);
-    preview.addEventListener("click", () => openPreview(src, index));
+    const label = media.type === "video" ? "video" : "photograph";
+    preview.setAttribute("aria-label", `Open ${label} ${index + 1}`);
+    preview.addEventListener("click", () => openPreview(media, index));
 
-    const image = document.createElement("img");
-    image.src = src;
-    image.alt = `Gemma memory photograph ${index + 1}`;
-    image.loading = "lazy";
-    preview.append(image);
+    if (media.type === "video") {
+      const video = document.createElement("video");
+      video.src = media.src;
+      video.muted = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.setAttribute("aria-hidden", "true");
+      preview.append(video);
+
+      const badge = document.createElement("span");
+      badge.className = "video-badge";
+      badge.textContent = "▶";
+      badge.setAttribute("aria-hidden", "true");
+      preview.append(badge);
+    } else {
+      const image = document.createElement("img");
+      image.src = media.src;
+      image.alt = `Gemma memory photograph ${index + 1}`;
+      image.loading = "lazy";
+      preview.append(image);
+    }
     card.append(preview);
     memoryGrid.append(card);
   });
 
-  memoryCount.textContent = `${artifactImages.length} photos`;
+  memoryCount.textContent = `${artifactImages.length + artifactNewImages.length} photos · ${artifactVideos.length} videos`;
 }
 
-function openPreview(src, index) {
+function openPreview(media, index) {
   lightboxContent.replaceChildren();
-  const image = document.createElement("img");
-  image.src = src;
-  image.alt = `Gemma memory photograph ${index + 1}`;
-  lightboxContent.append(image);
-  lightboxCaption.textContent = `Photograph ${index + 1} of ${artifactImages.length}`;
+  if (media.type === "video") {
+    const video = document.createElement("video");
+    video.src = media.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", `Gemma memory video ${index + 1}`);
+    video.addEventListener("error", () => {
+      lightboxCaption.textContent = "This video could not be played.";
+    });
+    lightboxContent.append(video);
+    lightboxCaption.textContent = `Video ${index + 1} of ${artifactVideos.length}`;
+  } else {
+    const image = document.createElement("img");
+    image.src = media.src;
+    image.alt = `Gemma memory photograph ${index + 1}`;
+    lightboxContent.append(image);
+    lightboxCaption.textContent = `Photograph ${index + 1} of ${artifactImages.length + artifactNewImages.length}`;
+  }
   lightbox.showModal();
   lightboxClose.focus();
 }
