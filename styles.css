@@ -170,6 +170,13 @@ h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); letter-spacing: -.035em; }
     aspect-ratio: auto !important;
   }
 }
+@media (max-width: 768px) {
+  .video-frame iframe {
+    width: 280px;
+    height: 210px;
+    transform-origin: top left;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
