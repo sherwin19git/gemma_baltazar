@@ -158,8 +158,17 @@ h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); letter-spacing: -.035em; }
   .memory-name { font-size: 9px; }
   .remove-memory { font-size: 9px; }
 }
-@media (max-width: 768px) {
-  .video-frame { aspect-ratio: 4 / 3; }
+@media (max-width: 760px) {
+  .video-frame {
+    height: calc((100vw - 14vw) * .75) !important;
+    aspect-ratio: auto !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 768px) {
+  .video-frame {
+    height: calc((100vw - 72px) * .75) !important;
+    aspect-ratio: auto !important;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
