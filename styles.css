@@ -174,7 +174,7 @@ h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); letter-spacing: -.035em; }
   .video-frame iframe {
     width: 280px;
     height: 210px;
-    transform: scale(var(--drive-scale, 1));
+    transform: scale(var(--drive-scale, 1.18));
     transform-origin: top left;
   }
 }
