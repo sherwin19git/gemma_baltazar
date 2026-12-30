@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css?v=5">
   <script src="artifact-images.js?v=3" defer></script>
   <script src="artifact-media.js?v=2" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -63,15 +63,13 @@
           <h3>Her story, in motion</h3>
         </div>
         <div class="video-frame">
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            aria-label="A video remembrance of Gemma"
-          >
-            <source src="https://drive.usercontent.google.com/download?id=17O-hemJoLIa6KYhX33QrZ1LazTaPho7x&export=download&confirm=t" type="video/mp4">
-            Your browser does not support embedded video.
-          </video>
+          <iframe
+            src="https://drive.google.com/file/d/17O-hemJoLIa6KYhX33QrZ1LazTaPho7x/preview"
+            title="A video remembrance of Gemma"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
         </div>
       </div>
 
