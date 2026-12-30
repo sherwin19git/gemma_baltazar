@@ -4,8 +4,6 @@ const lightbox = document.querySelector("#lightbox");
 const lightboxContent = document.querySelector("#lightbox-content");
 const lightboxCaption = document.querySelector("#lightbox-caption");
 const lightboxClose = document.querySelector("#lightbox-close");
-const driveFrame = document.querySelector(".video-frame");
-const driveIframe = driveFrame?.querySelector("iframe");
 const artifactImages = window.artifactImages || [];
 const artifactNewImages = window.artifactNewImages || [];
 const artifactVideos = window.artifactVideos || [];
@@ -57,17 +55,6 @@ function renderPhotos() {
   memoryCount.textContent = `${artifactImages.length + artifactNewImages.length} photos · ${artifactVideos.length} videos`;
 }
 
-function resizeDrivePlayer() {
-  if (!driveFrame || !driveIframe) return;
-
-  if (window.innerWidth <= 768) {
-    const scale = driveFrame.clientWidth / 280;
-    driveIframe.style.setProperty("--drive-scale", scale);
-  } else {
-    driveIframe.style.removeProperty("--drive-scale");
-  }
-}
-
 function openPreview(media, index) {
   lightboxContent.replaceChildren();
   if (media.type === "video") {
@@ -102,6 +89,4 @@ lightbox.addEventListener("close", () => {
   lightboxContent.replaceChildren();
 });
 
-window.addEventListener("resize", resizeDrivePlayer);
-resizeDrivePlayer();
 renderPhotos();
