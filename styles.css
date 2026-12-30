@@ -160,20 +160,20 @@ h2 { margin: 0; font-size: clamp(32px, 4vw, 44px); letter-spacing: -.035em; }
 }
 @media (max-width: 760px) {
   .video-frame {
-    height: calc((100vw - 14vw) * .75) !important;
-    aspect-ratio: auto !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
   }
 }
 @media (min-width: 761px) and (max-width: 768px) {
   .video-frame {
-    height: calc((100vw - 72px) * .75) !important;
+    height: calc((100vw - 72px) * .5625) !important;
     aspect-ratio: auto !important;
   }
 }
 @media (max-width: 768px) {
   .video-frame iframe {
-    width: 280px;
-    height: 210px;
+    width: 640px;
+    height: 360px;
     transform-origin: top left;
   }
 }

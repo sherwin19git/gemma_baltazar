@@ -61,7 +61,10 @@ function resizeDrivePlayer() {
   if (!driveFrame || !driveIframe) return;
 
   if (window.innerWidth <= 768) {
-    const scale = driveFrame.clientWidth / 280;
+    const scale = Math.min(
+      driveFrame.clientWidth / 640,
+      driveFrame.clientHeight / 360
+    );
     driveIframe.style.transform = `scale(${scale})`;
   } else {
     driveIframe.style.removeProperty("transform");
@@ -103,5 +106,8 @@ lightbox.addEventListener("close", () => {
 });
 
 window.addEventListener("resize", resizeDrivePlayer);
-resizeDrivePlayer();
+window.addEventListener("orientationchange", resizeDrivePlayer);
+window.visualViewport?.addEventListener("resize", resizeDrivePlayer);
+driveIframe?.addEventListener("load", resizeDrivePlayer);
+requestAnimationFrame(resizeDrivePlayer);
 renderPhotos();
